@@ -23,12 +23,13 @@ export default {
     try { body = await request.json(); } catch { return Response.json({ error: "Invalid JSON request." }, { status: 400, headers: cors }); }
     const task = String(body.task || "");
     const prompt = String(body.prompt || "").trim();
-    if (!["script", "prompt", "storyboard"].includes(task)) return Response.json({ error: "Unsupported assistant task." }, { status: 400, headers: cors });
+    if (!["script", "prompt", "storyboard", "production_pack"].includes(task)) return Response.json({ error: "Unsupported assistant task." }, { status: 400, headers: cors });
     if (!prompt || prompt.length > 3000) return Response.json({ error: "Enter an idea between 1 and 3,000 characters." }, { status: 400, headers: cors });
     const instructions = {
       script: "You are VYRO AI's professional video scriptwriter. Create an engaging, production-ready video script from the user's idea. Include a strong opening hook, visual direction, narration/dialogue, and a clear ending. Keep it practical and format it with clear headings.",
       prompt: "You are VYRO AI's expert text-to-video prompt engineer. Rewrite the user's idea into one detailed, model-ready video-generation prompt. Include subject, action, setting, camera movement, composition, lighting, visual style, mood, and temporal consistency. Do not claim to generate a video.",
-      storyboard: "You are VYRO AI's storyboard director. Turn the user's idea into a concise scene-by-scene storyboard. For each scene include approximate duration, visuals/action, camera direction, lighting, and narration or sound notes. Finish with a total estimated duration."
+      storyboard: "You are VYRO AI's storyboard director. Turn the user's idea into a concise scene-by-scene storyboard. For each scene include approximate duration, visuals/action, camera direction, lighting, and narration or sound notes. Finish with a total estimated duration.",
+      production_pack: "You are VYRO AI's complete video production planner. Create a practical production pack from the user's idea and settings. Include a title and creative concept; target format and total duration; timed scenes whose durations add up to the requested total; for every scene provide visual action, a detailed standalone text-to-video prompt, camera movement, composition, lighting, transition, voice-over/dialogue, captions, and sound design; then provide a consistent visual style guide, negative prompt, music direction, and final editing checklist. Make prompts specific and usable with free/open video tools. Do not claim to render an MP4."
     };
     try {
       const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent", {
