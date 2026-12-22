@@ -73,7 +73,7 @@
     function setMode(mode){const isImage=mode==='image';textTab.classList.toggle('active',!isImage);imageTab.classList.toggle('active',isImage);uploadArea.hidden=!isImage;prompt.placeholder=isImage?'Describe the motion, camera movement and atmosphere you want...':'A lone astronaut walking through a field of glowing flowers on an alien planet, cinematic lighting, slow camera movement...';promptLabel.firstElementChild.textContent=isImage?'Describe the animation':'Describe your video';}
     textTab.addEventListener('click',()=>setMode('text'));imageTab.addEventListener('click',()=>setMode('image'));document.getElementById('year').textContent=new Date().getFullYear();
     document.getElementById('imageFile').addEventListener('change',e=>{const f=e.target.files[0];if(f){uploadArea.querySelector('strong').textContent=f.name;}});
-    const API_BASE = 'https://YOUR-CLOUDFLARE-WORKER.workers.dev';
+    const API_BASE = 'https://vyro-ai-api.gbadegesinstephen620.workers.dev';
     const aiButton=document.getElementById('aiGenerate'),aiStatus=document.getElementById('aiStatus'),aiOutput=document.getElementById('aiOutput');
     aiButton.addEventListener('click',async()=>{
       const idea=document.getElementById('aiInput').value.trim(),task=document.getElementById('aiTask').value;
